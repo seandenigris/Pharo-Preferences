@@ -312,8 +312,6 @@ DeNigrisPreferences >> basicLoadEachStartup [
 
 	self log: 'Loading "each startup" script...'.
 
-	Author fullName: 'SeanDeNigris'.
-	
 	self configureGit.
 	
 	"Set paths on each startup because they will be different if we are on a USB stick"
@@ -489,8 +487,7 @@ DeNigrisPreferences >> installCalypso [
 
 { #category : 'GT' }
 DeNigrisPreferences >> isGTImage [
-	
-	^ BaselineOf isGTImage
+	^ Smalltalk globals hasClassNamed: #GtWorld
 ]
 
 { #category : 'Launcher' }

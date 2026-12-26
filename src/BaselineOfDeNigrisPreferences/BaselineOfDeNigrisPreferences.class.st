@@ -5,12 +5,13 @@ Things that need to be in ''every'' image I develop in.
 - For GToolkit-specific code loading, make a ==GToolkit== platform attribute available by sending ${method:BaselineOf class>>#beGToolkitAware|label='#beGToolkitAware'}$ to your baseline.
 "
 Class {
-	#name : #BaselineOfDeNigrisPreferences,
-	#superclass : #BaselineOf,
-	#category : #BaselineOfDeNigrisPreferences
+	#name : 'BaselineOfDeNigrisPreferences',
+	#superclass : 'BaselineOf',
+	#category : 'BaselineOfDeNigrisPreferences',
+	#package : 'BaselineOfDeNigrisPreferences'
 }
 
-{ #category : #baselines }
+{ #category : 'baselines' }
 BaselineOfDeNigrisPreferences >> baseline: spec [
 	<baseline>
 
@@ -74,21 +75,19 @@ BaselineOfDeNigrisPreferences >> baseline: spec [
 			package: #'DeNigrisPreferences-GToolkit' with: [ spec requires: #(#'DeNigrisPreferences-Core') ] ].
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BaselineOfDeNigrisPreferences >> customProjectAttributes [
 	^ self isGTImage
 		ifTrue: [ #(#GToolkit) ]
 		ifFalse: [ #(#notGToolkit) ]
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 BaselineOfDeNigrisPreferences >> isGTImage [
-	
-	^ RPackageOrganizer default packageNames anySatisfy: [ :pn | pn beginsWith: 'Lepiter-' ].
-	"Implementation note: used to check for GToolkit prefix, but P7 has a GToolkit-Examples package. Lepiter, OTOH, could only be loaded in a GT image"
+	^ Smalltalk globals hasClassNamed: #GtWorld
 ]
 
-{ #category : #'post load' }
+{ #category : 'post load' }
 BaselineOfDeNigrisPreferences >> postLoad [
 	DeNigrisPreferences instance loadEachStartup
 ]

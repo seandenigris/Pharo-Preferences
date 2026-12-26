@@ -1,1 +1,1 @@
-Package { #name : #BaselineOfDeNigrisPreferences }
+Package { #name : 'BaselineOfDeNigrisPreferences' }
